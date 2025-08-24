@@ -1,0 +1,28 @@
+version: "3.1"
+services:
+  keycloak_demo:
+    image: keycloak_idp
+    command: start-dev --proxy edge --hostname idp.ezchannelling.com --spi-theme-static-max-age -1 --spi-theme-cache-themes false --spi-theme-cache-templates false
+    environment:
+      KC_DB: oracle
+      KC_DB_URL: jdbc:oracle:thin:@192.168.43.170:1521/tstechsrv
+      KC_DB_USERNAME: ECHN_IDP
+      KC_DB_PASSWORD: eidp321
+      KC_HOSTNAME: localhost
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      PROXY_ADDRESS_FORWARDING: true
+      TZ: Asia/Colombo
+    volumes:
+      - /home/emr/docker/keycloak/providers/:/opt/keycloak/providers/
+      - /home/emr/docker/keycloak/themes/:/opt/keycloak/themes/
+    ports:
+      - "8443:8443"
+
+networks:
+  default:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.35.0/24"
+          gateway: "192.168.35.1"

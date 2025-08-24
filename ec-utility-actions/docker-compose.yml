@@ -1,0 +1,21 @@
+version: "3.1"
+services:
+  ec_ua_demo:
+    image: ec_ua
+    command: bash -c "cd /root/echanneling_ua/ && git stash &&  git pull && npm install && npm start"
+#    command: tail -f /dev/null
+    ports:
+      - "3001:3000"
+    volumes:
+      - "/home/emr/docker/ec-ua/logs:/root/echanneling_ua/logs"
+    environment:
+      - TZ=Asia/Colombo
+
+
+networks:
+  default:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.33.0/24"
+          gateway: "192.168.33.1"

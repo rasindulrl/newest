@@ -1,0 +1,20 @@
+version: "3.1"
+services:
+  ec_emr_demo:
+    image: ec_emr
+    #working_dir: /root/echanneling_emr/
+#    command: bash -c "cd /root/echanneling_emr/ && git stash &&  git pull && npm install && npm run dev"
+    command: bash -c "cd /root/echanneling_emr/ && git stash &&  git pull && npm install --save --legacy-peer-deps && npm run build && npm start"
+#    command: tail -f /dev/null
+    ports:
+      - "3000:3000"
+    environment:
+      - TZ=Asia/Colombo
+
+networks:
+  default:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.32.0/24"
+          gateway: "192.168.32.1"

@@ -1,0 +1,29 @@
+version: '3.1'
+
+services:
+  phr:
+    image: ec_phr
+    volumes:
+      - ./certs/ezchanneling.crt:/usr/local/share/ca-certificates/ezchanneling.crt:ro
+      - /home/emr/docker/phr/logs:/root/echanneling_phr_api/target/logs
+      - /home/emr/docker/phr/toZipFiles:/root/echanneling_phr_api/target/toZipFiles
+      - /home/emr/docker/phr/builds:/root/echanneling_phr_api/target
+    #command: bash -c "update-ca-certificates && cd /root/echanneling_phr_api/ && git pull && cd /root/echanneling_phr_api/target && java -jar api-0.0.1-SNAPSHOT.jar"
+    command: bash -c "update-ca-certificates && cd /root/echanneling_phr_api/target && java -jar api-0.0.1-SNAPSHOT.jar"
+    ports:
+      - 6070:6070
+      - 587:587
+    environment:
+      - TZ=Asia/Colombo
+
+
+networks:
+  default:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.34.0/24"
+          gateway: "192.168.34.1"
+
+
+

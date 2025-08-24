@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  nextcloud_app:
+    image: nextcloud
+    restart: always
+    ports:
+     - 8080:80
+    environment:
+      - TZ=Asia/Colombo
+      - OVERWRITEHOST=emr-back.ezchannelling.com
+    volumes:
+      #- nextcloud:/var/www/html
+      - /apps/nextcloud_data/nextcloud:/var/www/html
+      - /apps/nextcloud_data/apps:/var/www/html/custom_apps
+      - /apps/nextcloud_data/config:/var/www/html/config
+      - /apps/nextcloud_data/data:/var/www/html/data
+
+networks:
+  default:
+    ipam:
+      driver: default
+      config:
+        - subnet: "192.168.36.0/24"
+          gateway: "192.168.36.1"
+
+
